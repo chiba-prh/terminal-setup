@@ -184,6 +184,22 @@ if ($Mode -eq 'export') {
     }
     [IO.File]::WriteAllText($File, (($lines -join "`n") + "`n"), $utf8)
     Write-Host "書き出し：$($kept.Count) 件 → $File（除外 $dropped 件）"
+
+    # README.md の一覧（<!-- ime-dict:start --> ～ <!-- ime-dict:end --> の間）も書き直す
+    $readme = Join-Path (Split-Path -Parent $here) 'README.md'
+    if (Test-Path $readme) {
+        $md = [IO.File]::ReadAllText($readme, $utf8)
+        $s = '<!-- ime-dict:start -->'; $e = '<!-- ime-dict:end -->'
+        $i = $md.IndexOf($s); $j = $md.IndexOf($e)
+        if ($i -ge 0 -and $j -gt $i) {
+            $esc = { param($v) (($v -replace '\|', '\|') -replace '^\s+|\s+$', '') }
+            $tbl = @("全 $($kept.Count) 語（``ime-dict.ps1 export`` で自動更新）", '', '| よみ | 語句 | 品詞 |', '|---|---|---|')
+            foreach ($w in $kept) { $tbl += "| $(& $esc $w.Reading) | $(& $esc $w.Display) | $(& $esc $w.Pos) |" }
+            $md = $md.Substring(0, $i + $s.Length) + "`n" + ($tbl -join "`n") + "`n" + $md.Substring($j)
+            [IO.File]::WriteAllText($readme, $md, $utf8)
+            Write-Host "README の一覧も更新：$readme"
+        }
+    }
 }
 elseif ($Mode -eq 'delete') {
     if (-not $Reading -or -not $Display) { throw '-Reading と -Display を指定してください' }
