@@ -3,7 +3,8 @@
 Windows Terminal と PowerShell で、**タブ・ペイン・プロジェクトの切り替えをキーボードだけで速くする**ための小さなコマンド集です。
 Claude Code からも同じ操作ができるスキル（`/p`・`/t`）を入れています。
 
-- 動作環境：Windows 11 ／ Windows Terminal ／ Windows PowerShell 5.1 ／ Claude Code
+- 動作環境：Windows 11 ／ Windows Terminal ／ Windows PowerShell 5.1 ／ Claude Code（Codex は任意）
+- **別の PC に入れるとき**：Claude Code に「このリポの [SETUP-AI.md](SETUP-AI.md) を読んでセットアップして」と頼めば、同じ環境を作れます。
 
 ---
 
@@ -19,6 +20,22 @@ Claude Code からも同じ操作ができるスキル（`/p`・`/t`）を入れ
 | Claude Code | `/p` | 同じ一覧から選んで、**新しいタブで** Claude を起動（タブ名＝プロジェクト名）。引数なしは最近の 30 件 |
 | Claude Code | `/p zou` | 絞り込んでから開く |
 | Claude Code | `/t` | 今のプロジェクトフォルダで新しいタブを開く。`/t <フォルダ名>` でデスクトップのフォルダを指定 |
+
+### Claude / Codex ランチャー（PowerShell）
+
+`$WorkDir` ＝「いつもの作業ディレクトリ」（プロファイルで設定）。どれも **今のウィンドウの中で分割** し、今いるペインでも AI が起動します。
+
+| コマンド | レイアウト | 中身 | 場所 |
+|---|---|---|---|
+| `cl` | 分割なし | Claude | `$WorkDir` へ移動して起動 |
+| `x` | 分割なし | Codex | `$WorkDir` へ移動して起動 |
+| `cl2` / `cl2w` | 左右 2 分割 | 両方 Claude | 今のフォルダ / `$WorkDir` |
+| `clx` / `clxw` | 左右 2 分割 | 左 Claude・右 Codex | 今のフォルダ / `$WorkDir` |
+| `cl4` / `cl4w` | 2×2 の 4 分割 | 全部 Claude（各ペインが agmsg に Claude_1〜4 で参加） | 今のフォルダ / `$WorkDir` |
+| `clq` / `clqd` | 右 / 下に 1 ペイン追加 | 「質問用 Claude」：今進行中の会話ログを読ませて、横から質問できる | 今のフォルダ |
+
+- `claude` と打つと、セッション名（`-n`）に自動でフォルダ名が付きます（タブ名・通知にプロジェクト名が出る）。`-n`・`-r`・`-c` を自分で付けたときはそのまま。
+- `codex` は `--no-daemon` 付きで起動します。
 
 ### キー操作（Windows Terminal）
 
@@ -36,7 +53,9 @@ Claude Code からも同じ操作ができるスキル（`/p`・`/t`）を入れ
 
 ```
 terminal-setup/
+├─ SETUP-AI.md                 … 別の PC にセットアップする手順（AI が読んで実行できる）
 ├─ powershell/
+│   ├─ launchers.ps1           … cl / cl2 / clx / cl4 / clq などのランチャー
 │   └─ terminal-commands.ps1   … p / tab / t / w の本体
 ├─ claude-skills/
 │   ├─ p/SKILL.md              … Claude Code の /p
@@ -49,12 +68,16 @@ terminal-setup/
 
 ## 導入手順
 
-### 1. PowerShell のコマンド（p・t・tab・w）
+> AI に任せる場合は [SETUP-AI.md](SETUP-AI.md) を読ませてください。以下は手でやる場合です。
 
-プロファイル（`$PROFILE`）の末尾に 1 行足すだけです。
+### 1. PowerShell のコマンド
+
+プロファイル（`$PROFILE`）の末尾に次を足します。
 
 ```powershell
-. "C:\Users\<ユーザー名>\Desktop\terminal-setup\powershell\terminal-commands.ps1"
+$WorkDir = "C:\Users\<ユーザー名>\Desktop\<いつもの作業フォルダ>"
+. "$env:USERPROFILE\Desktop\terminal-setup\powershell\launchers.ps1"
+. "$env:USERPROFILE\Desktop\terminal-setup\powershell\terminal-commands.ps1"
 ```
 
 - 反映：新しい PowerShell を開く、または `. $PROFILE`
@@ -71,7 +94,7 @@ mklink /J %USERPROFILE%\.claude\skills\p %USERPROFILE%\Desktop\terminal-setup\cl
 mklink /J %USERPROFILE%\.claude\skills\t %USERPROFILE%\Desktop\terminal-setup\claude-skills\t
 ```
 
-- スキル内のパスは `C:\Users\Chiba\Desktop` 固定なので、別の PC で使うときは自分のパスに書き換えてください。
+- スキルはユーザーのデスクトップ（`%USERPROFILE%\Desktop`）を見ます。
 
 ### 3. Windows Terminal のキー
 

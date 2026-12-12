@@ -1,6 +1,6 @@
 ﻿# terminal-setup: Windows Terminal / PowerShell の便利コマンド（p・tab・t・w）
 # プロファイルから dot-source して使う：
-#   . "C:\Users\Chiba\Desktop\terminal-setup\powershell\terminal-commands.ps1"
+#   . "C:\Users\<ユーザー名>\Desktop\terminal-setup\powershell\terminal-commands.ps1"
 # p は、プロファイル側の claude ラッパー関数（無ければ claude.exe）で Claude を起動する。
 
 # --- p: デスクトップのプロジェクト一覧から選んで、今のペインで Claude を起動（cl・j と同じ） ---

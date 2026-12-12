@@ -1,6 +1,6 @@
 ---
 name: p
-description: デスクトップ（C:\Users\Chiba\Desktop）のプロジェクトフォルダ一覧を出し、選ばれたフォルダで Claude を Windows Terminal の新しいタブで起動する（全プロジェクト共通）。「/p」「/p zou」「〇〇で Claude 開いて」「プロジェクト一覧から開いて」等で使う。PowerShell の p コマンドと同じ動き。
+description: デスクトップ（%USERPROFILE%\Desktop）のプロジェクトフォルダ一覧を出し、選ばれたフォルダで Claude を Windows Terminal の新しいタブで起動する（全プロジェクト共通）。「/p」「/p zou」「〇〇で Claude 開いて」「プロジェクト一覧から開いて」等で使う。PowerShell の p コマンドと同じ動き。
 ---
 
 # /p — プロジェクトを選んで新しいタブで Claude を開く
@@ -9,7 +9,7 @@ description: デスクトップ（C:\Users\Chiba\Desktop）のプロジェクト
 
 1. 一覧を取る（最近更新した順。`.` で始まるフォルダは除く）：
    ```bash
-   ls -t -d /c/Users/Chiba/Desktop/*/ | xargs -n1 basename
+   ls -t -d "$HOME"/Desktop/*/ | xargs -n1 basename
    ```
    引数（例 `/p zou`）があれば、名前にその文字列を含むものだけに絞る（大文字小文字は無視）。
 
@@ -22,7 +22,7 @@ description: デスクトップ（C:\Users\Chiba\Desktop）のプロジェクト
 
 4. 新しいタブで開く（`-w 0` ＝ 今のウィンドウ。タブ名はフォルダ名）：
    ```bash
-   wt.exe -w 0 nt --title "<名前>" -d "C:\\Users\\Chiba\\Desktop\\<名前>" powershell -NoExit -Command claude
+   wt.exe -w 0 nt --title "<名前>" -d "<ユーザーのホーム（Windows 形式）>\\Desktop\\<名前>" powershell -NoExit -Command claude
    ```
    PowerShell プロファイルの `claude` ラッパーが、セッション名をフォルダ名にして起動する。
 
