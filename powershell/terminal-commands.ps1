@@ -1,10 +1,10 @@
-﻿# terminal-setup: Windows Terminal / PowerShell の便利コマンド（p・tab・t）
+﻿# terminal-setup: Windows Terminal / PowerShell の便利コマンド（p・tab・t・w）
 # プロファイルから dot-source して使う：
 #   . "C:\Users\Chiba\Desktop\terminal-setup\powershell\terminal-commands.ps1"
 # p は、プロファイル側の claude ラッパー関数（無ければ claude.exe）で Claude を起動する。
 
 # --- p: デスクトップのプロジェクト一覧から選んで、今のペインで Claude を起動（cl・j と同じ） ---
-#   p         … 一覧（最近更新した順）を番号付きで表示 → 番号を入力
+#   p         … 一覧を番号付きで表示（最新が一番下＝1番）→ 番号を入力
 #   p zou     … 名前に「zou」を含むものだけ表示（1件だけならそのまま開く）
 #   番号の代わりに名前の一部を入力してもOK。空 Enter でキャンセル。
 $ProjectsRoot = Join-Path $env:USERPROFILE "Desktop"
@@ -18,7 +18,8 @@ function p {
 
     if ($list.Count -eq 1) { $pick = $list[0] }
     else {
-        for ($i = 0; $i -lt $list.Count; $i++) {
+        # 古い順に上から並べ、最新（1番）を一番下＝入力欄のすぐ上に出す
+        for ($i = $list.Count - 1; $i -ge 0; $i--) {
             Write-Host ("  {0,2}. {1}" -f ($i + 1), $list[$i].Name)
         }
         $ans = Read-Host "番号（または名前の一部）"
@@ -48,3 +49,7 @@ function tab {
 }
 # t: tab の短縮（t と打って Enter で新しいタブ）
 function t { tab @args }
+
+# --- w: 今のタブを閉じる（PowerShell を終了 → タブが閉じる） ---
+#   ペインを分割しているときは、今のペインだけが閉じる。
+function w { exit }

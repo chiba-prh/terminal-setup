@@ -11,10 +11,11 @@ Claude Code からも同じ操作ができるスキル（`/p`・`/t`）を入れ
 
 | どこで打つ | コマンド | 何が起きるか |
 |---|---|---|
-| PowerShell | `p` | デスクトップのフォルダを「最近更新した順」に番号付きで表示 → 番号（または名前の一部）を入れると、**今のペインで** Claude を起動 |
+| PowerShell | `p` | デスクトップのフォルダを番号付きで表示（**最近更新したものほど下、最新＝1番が一番下**） → 番号（または名前の一部）を入れると、**今のペインで** Claude を起動 |
 | PowerShell | `p zou` | 名前に `zou` を含むフォルダだけに絞る。1件ならすぐ開く |
 | PowerShell | `t` | 今いるフォルダで**新しいタブ**（普通の PowerShell）を開く |
 | PowerShell | `t C:\path` | 指定したフォルダで新しいタブを開く（`tab` でも同じ） |
+| PowerShell | `w` | 今のタブを閉じる（ペイン分割中は今のペインだけ閉じる） |
 | Claude Code | `/p` | 同じ一覧から選んで、**新しいタブで** Claude を起動（タブ名＝プロジェクト名）。引数なしは最近の 30 件 |
 | Claude Code | `/p zou` | 絞り込んでから開く |
 | Claude Code | `/t` | 今のプロジェクトフォルダで新しいタブを開く。`/t <フォルダ名>` でデスクトップのフォルダを指定 |
@@ -36,7 +37,7 @@ Claude Code からも同じ操作ができるスキル（`/p`・`/t`）を入れ
 ```
 terminal-setup/
 ├─ powershell/
-│   └─ terminal-commands.ps1   … p / tab / t の本体
+│   └─ terminal-commands.ps1   … p / tab / t / w の本体
 ├─ claude-skills/
 │   ├─ p/SKILL.md              … Claude Code の /p
 │   └─ t/SKILL.md              … Claude Code の /t
@@ -48,7 +49,7 @@ terminal-setup/
 
 ## 導入手順
 
-### 1. PowerShell のコマンド（p・t・tab）
+### 1. PowerShell のコマンド（p・t・tab・w）
 
 プロファイル（`$PROFILE`）の末尾に 1 行足すだけです。
 
