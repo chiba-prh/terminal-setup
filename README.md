@@ -1,0 +1,97 @@
+# terminal-setup
+
+Windows Terminal と PowerShell で、**タブ・ペイン・プロジェクトの切り替えをキーボードだけで速くする**ための小さなコマンド集です。
+Claude Code からも同じ操作ができるスキル（`/p`・`/t`）を入れています。
+
+- 動作環境：Windows 11 ／ Windows Terminal ／ Windows PowerShell 5.1 ／ Claude Code
+
+---
+
+## できること（早見表）
+
+| どこで打つ | コマンド | 何が起きるか |
+|---|---|---|
+| PowerShell | `p` | デスクトップのフォルダを「最近更新した順」に番号付きで表示 → 番号（または名前の一部）を入れると、**今のペインで** Claude を起動 |
+| PowerShell | `p zou` | 名前に `zou` を含むフォルダだけに絞る。1件ならすぐ開く |
+| PowerShell | `t` | 今いるフォルダで**新しいタブ**（普通の PowerShell）を開く |
+| PowerShell | `t C:\path` | 指定したフォルダで新しいタブを開く（`tab` でも同じ） |
+| Claude Code | `/p` | 同じ一覧から選んで、**新しいタブで** Claude を起動（タブ名＝プロジェクト名）。引数なしは最近の 30 件 |
+| Claude Code | `/p zou` | 絞り込んでから開く |
+| Claude Code | `/t` | 今のプロジェクトフォルダで新しいタブを開く。`/t <フォルダ名>` でデスクトップのフォルダを指定 |
+
+### キー操作（Windows Terminal）
+
+| キー | 動き |
+|---|---|
+| `Alt + ←` / `Alt + →` | 前のタブ / 次のタブ |
+| `Ctrl + ← → ↑ ↓` | ペイン間の移動 |
+| `Ctrl + Shift + T` | 新しいタブ（既定のまま） |
+
+> ⚠ `Ctrl + ←→` をペイン移動に使うので、PowerShell や Claude Code の入力欄での「単語ごとのカーソル移動」は使えなくなります。
+
+---
+
+## フォルダ構成
+
+```
+terminal-setup/
+├─ powershell/
+│   └─ terminal-commands.ps1   … p / tab / t の本体
+├─ claude-skills/
+│   ├─ p/SKILL.md              … Claude Code の /p
+│   └─ t/SKILL.md              … Claude Code の /t
+└─ windows-terminal/
+    └─ keybindings.json        … settings.json の "keybindings" に入れる中身
+```
+
+---
+
+## 導入手順
+
+### 1. PowerShell のコマンド（p・t・tab）
+
+プロファイル（`$PROFILE`）の末尾に 1 行足すだけです。
+
+```powershell
+. "C:\Users\<ユーザー名>\Desktop\terminal-setup\powershell\terminal-commands.ps1"
+```
+
+- 反映：新しい PowerShell を開く、または `. $PROFILE`
+- `p` は Claude を `claude` コマンドで起動します（`claude` が PATH にあること）。
+- 一覧の対象フォルダは `$ProjectsRoot`（既定：デスクトップ）。変えたいときはファイル内の 1 行を書き換えてください。
+- ファイルは **UTF-8（BOM 付き）** のまま保存してください（PowerShell 5.1 で日本語が化けないため）。
+
+### 2. Claude Code のスキル（/p・/t）
+
+`~/.claude/skills/` にジャンクション（フォルダのリンク）を張ると、このリポを直せばそのまま反映されます（管理者権限は不要）。
+
+```cmd
+mklink /J %USERPROFILE%\.claude\skills\p %USERPROFILE%\Desktop\terminal-setup\claude-skills\p
+mklink /J %USERPROFILE%\.claude\skills\t %USERPROFILE%\Desktop\terminal-setup\claude-skills\t
+```
+
+- スキル内のパスは `C:\Users\Chiba\Desktop` 固定なので、別の PC で使うときは自分のパスに書き換えてください。
+
+### 3. Windows Terminal のキー
+
+`settings.json`（Windows Terminal の「設定」→ 左下「JSON ファイルを開く」）の `"keybindings"` に、`windows-terminal/keybindings.json` の中身を入れます。
+変更前に `settings.json` のバックアップを取っておくと安心です。
+
+---
+
+## つまずきポイント（メモ）
+
+- **`tab` は「Tab キー」ではなく文字で `t` + Enter**。Tab キーに割り当てると補完が使えなくなるので割り当てていません。
+- `tab` の中は `wt` を直接呼ばず `Start-Process wt.exe` にしています（直接呼ぶと単体で打ったときだけ反応しないことがあったため）。
+- `wt` の引数の `;` は「サブコマンドの区切り」です。`wt ... powershell -Command "a; b"` のように書くと分割されて余計なタブが開きます。複数の命令を渡したいときは `-File` でスクリプトを渡します。
+
+---
+
+## 更新のしかた
+
+```bash
+cd C:\Users\<ユーザー名>\Desktop\terminal-setup
+git add -A
+git commit -m "変更内容"
+git push
+```

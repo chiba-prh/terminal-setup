@@ -1,0 +1,8 @@
+[
+    { "id": "Terminal.PrevTab",        "keys": "alt+left"   },
+    { "id": "Terminal.NextTab",        "keys": "alt+right"  },
+    { "id": "Terminal.MoveFocusLeft",  "keys": "ctrl+left"  },
+    { "id": "Terminal.MoveFocusRight", "keys": "ctrl+right" },
+    { "id": "Terminal.MoveFocusUp",    "keys": "ctrl+up"    },
+    { "id": "Terminal.MoveFocusDown",  "keys": "ctrl+down"  }
+]
