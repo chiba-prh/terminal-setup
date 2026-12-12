@@ -76,7 +76,8 @@ mklink /J %USERPROFILE%\.claude\skills\t %USERPROFILE%\Desktop\terminal-setup\cl
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\terminal-setup\ime-dictionary\ime-dict.ps1" import
 ```
 
-「取り込み：N / N 件」と出れば OK。Microsoft IME（日本語）が入っていない PC では失敗するので、その場合はユーザーに伝えて飛ばす。
+「取り込み：N / N 件」と出れば OK。
+毎日の自動プッシュ（`ime-dictionary\auto-push.ps1 -Register`）は、その PC の辞書を正にしてよいかユーザーに聞いてから登録する（複数の PC で登録すると、それぞれの辞書の内容で上書きし合うため）。Microsoft IME（日本語）が入っていない PC では失敗するので、その場合はユーザーに伝えて飛ばす。
 
 ### 6. 動作確認
 

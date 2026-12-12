@@ -59,6 +59,7 @@ terminal-setup/
 │   └─ terminal-commands.ps1   … p / tab / t / w の本体
 ├─ ime-dictionary/
 │   ├─ ime-dict.ps1            … IME のユーザー辞書を書き出す／取り込む
+│   ├─ auto-push.ps1           … 毎日の自動プッシュ（タスクスケジューラ登録も）
 │   └─ user-dict.tsv           … 書き出した辞書（よみ・語句・品詞・コメント）
 ├─ claude-skills/
 │   ├─ p/SKILL.md              … Claude Code の /p
@@ -120,6 +121,9 @@ powershell -ExecutionPolicy Bypass -File .\ime-dict.ps1 delete -Reading よみ -
 
 - 公開リポなので、書き出し時にメールアドレス・電話番号らしい語は自動で外します。ほかに外したい語は `ime-dictionary/exclude.txt`（1 行 1 語、Git には上げない）に書きます。
 - コミット前に `git diff` で中身を確認してください。
+- **毎日 10:30 に自動プッシュ**（タスクスケジューラ「terminal-setup IME辞書の自動プッシュ」）：辞書を書き出し、変更があれば `user-dict.tsv` と README の一覧だけをコミットしてプッシュします。PC が 10:30 に起動していなければ、次に起動したときに実行されます。
+  - 登録：`powershell -ExecutionPolicy Bypass -File .\auto-push.ps1 -Register`（`-At 9:00` で時刻変更）／ 削除：`-Unregister` ／ 今すぐ実行：引数なし
+  - ログ：`%LOCALAPPDATA%\terminal-setup\ime-auto-push.log`
 
 #### 登録している単語の一覧
 

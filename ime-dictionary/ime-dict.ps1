@@ -189,6 +189,7 @@ if ($Mode -eq 'export') {
     $readme = Join-Path (Split-Path -Parent $here) 'README.md'
     if (Test-Path $readme) {
         $md = [IO.File]::ReadAllText($readme, $utf8)
+        $md = $md -replace "`r`n", "`n"   # 改行は LF にそろえる（Git 上の README と同じ）
         $s = '<!-- ime-dict:start -->'; $e = '<!-- ime-dict:end -->'
         $i = $md.IndexOf($s); $j = $md.IndexOf($e)
         if ($i -ge 0 -and $j -gt $i) {
