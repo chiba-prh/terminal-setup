@@ -57,6 +57,9 @@ terminal-setup/
 ├─ powershell/
 │   ├─ launchers.ps1           … cl / cl2 / clx / cl4 / clq などのランチャー
 │   └─ terminal-commands.ps1   … p / tab / t / w の本体
+├─ ime-dictionary/
+│   ├─ ime-dict.ps1            … IME のユーザー辞書を書き出す／取り込む
+│   └─ user-dict.tsv           … 書き出した辞書（よみ・語句・品詞・コメント）
 ├─ claude-skills/
 │   ├─ p/SKILL.md              … Claude Code の /p
 │   └─ t/SKILL.md              … Claude Code の /t
@@ -100,6 +103,23 @@ mklink /J %USERPROFILE%\.claude\skills\t %USERPROFILE%\Desktop\terminal-setup\cl
 
 `settings.json`（Windows Terminal の「設定」→ 左下「JSON ファイルを開く」）の `"keybindings"` に、`windows-terminal/keybindings.json` の中身を入れます。
 変更前に `settings.json` のバックアップを取っておくと安心です。
+
+### 4. IME のユーザー辞書（日本語入力の単語登録）
+
+`ime-dictionary/user-dict.tsv` に、Microsoft IME に登録した単語（主に短縮よみ）が入っています。
+
+```powershell
+cd $env:USERPROFILE\Desktop\terminal-setup\ime-dictionary
+# 別の PC で取り込む（既にある語はそのまま）
+powershell -ExecutionPolicy Bypass -File .\ime-dict.ps1 import
+# 単語を増やしたら書き出してコミット
+powershell -ExecutionPolicy Bypass -File .\ime-dict.ps1 export
+# 1 語だけ消す
+powershell -ExecutionPolicy Bypass -File .\ime-dict.ps1 delete -Reading よみ -Display 語句
+```
+
+- 公開リポなので、書き出し時にメールアドレス・電話番号らしい語は自動で外します。ほかに外したい語は `ime-dictionary/exclude.txt`（1 行 1 語、Git には上げない）に書きます。
+- コミット前に `git diff` で中身を確認してください。
 
 ---
 

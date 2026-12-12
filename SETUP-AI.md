@@ -70,6 +70,14 @@ mklink /J %USERPROFILE%\.claude\skills\t %USERPROFILE%\Desktop\terminal-setup\cl
   - 同じキー（`alt+left`・`alt+right`・`ctrl+left/right/up/down`）が既に別の動作に割り当てられていたら、その項目は消す（重複すると後ろが優先されて紛らわしい）。
 - JSON として壊れていないか確認する（保存後に Windows Terminal がエラーを出さないこと）。
 
+### 5.5 IME のユーザー辞書を取り込む
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\terminal-setup\ime-dictionary\ime-dict.ps1" import
+```
+
+「取り込み：N / N 件」と出れば OK。Microsoft IME（日本語）が入っていない PC では失敗するので、その場合はユーザーに伝えて飛ばす。
+
 ### 6. 動作確認
 
 新しい PowerShell タブを開いて（または `. $PROFILE`）：
