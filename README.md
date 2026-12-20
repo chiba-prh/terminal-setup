@@ -128,7 +128,7 @@ powershell -ExecutionPolicy Bypass -File .\ime-dict.ps1 delete -Reading よみ -
 #### 登録している単語の一覧
 
 <!-- ime-dict:start -->
-全 67 語（`ime-dict.ps1 export` で自動更新）
+全 68 語（`ime-dict.ps1 export` で自動更新）
 
 | よみ | 語句 | 品詞 |
 |---|---|---|
@@ -184,6 +184,7 @@ powershell -ExecutionPolicy Bypass -File .\ime-dict.ps1 delete -Reading よみ -
 | ぱ | Perplexity | 短縮語 |
 | ぱ | PowerShell | 短縮語 |
 | ぱわ | PowerShell | 短縮語 |
+| ひ | chromeで開いて | 短縮語 |
 | ぶ | このコードの構文について教えてください。 | 短縮語 |
 | ぷ | プロジェクト | 短縮語 |
 | ふぃ | Figma | 短縮語 |
