@@ -28,6 +28,7 @@ Claude Code からも同じ操作ができるスキル（`/p`・`/t`）を入れ
 | コマンド | レイアウト | 中身 | 場所 |
 |---|---|---|---|
 | `cl` | 分割なし | Claude | `$WorkDir` へ移動して起動 |
+| `cla` | 分割なし | Claude（エージェント画面） | `$WorkDir` へ移動して `claude agents` を開く |
 | `x` | 分割なし | Codex | `$WorkDir` へ移動して起動 |
 | `cl2` / `cl2w` | 左右 2 分割 | 両方 Claude | 今のフォルダ / `$WorkDir` |
 | `clx` / `clxw` | 左右 2 分割 | 左 Claude・右 Codex | 今のフォルダ / `$WorkDir` |
